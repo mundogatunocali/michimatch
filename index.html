@@ -790,7 +790,10 @@ const campos = {
   "Nombre del contacto": nombre,
   "WhatsApp": whatsapp
 };
-
+if (tipoReporte === "perdido") {
+    campos["Nombre de la mascota"] =
+        obtenerValor(formulario, ["nombre-animal"]);
+}
 const faltantes = Object.keys(campos).filter(
   campo => !campos[campo]
 );
@@ -804,10 +807,12 @@ if (faltantes.length > 0) {
 
 console.log("Validación del formulario correcta.");
 
-    const datosReporte = {
-      tipoReporte: tipoReporte,
-      tipoAnimal: tipoAnimal,
-      fecha: fecha,
+
+const datosReporte = {
+    tipoReporte: tipoReporte,
+    tipoAnimal: tipoAnimal,
+    nombreMascota: obtenerValor(formulario, ["nombre-animal"]) || "",
+    fecha: fecha,
       lugar: lugar,
       descripcion: descripcion,
       nombreContacto: nombre,
