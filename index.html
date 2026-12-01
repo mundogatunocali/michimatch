@@ -757,48 +757,52 @@ import {
       return;
     }
 
-    const tipoAnimal = obtenerValor(formulario, [
-      "tipo-animal",
-      "tipo-hallazgo",
-      "tipo"
-    ]);
 
-    const fecha = obtenerValor(formulario, [
-      "fecha-perdida",
-      "fecha-hallazgo",
-      "fecha"
-    ]);
+const tipoAnimal = obtenerValor(formulario, [
+  "tipo-animal", "tipo-hallazgo"
+]);
 
-    const lugar = obtenerValor(formulario, [
-      "lugar-perdida",
-      "lugar-hallazgo",
-      "lugar",
-      "ubicacion"
-    ]);
+const fecha = obtenerValor(formulario, [
+  "fecha-perdida", "fecha-hallazgo"
+]);
 
-    const descripcion = obtenerValor(formulario, [
-      "descripcion-animal",
-      "descripcion-hallazgo",
-      "descripcion"
-    ]);
+const lugar = obtenerValor(formulario, [
+  "lugar-perdida", "lugar-hallazgo"
+]);
 
-    const nombre = obtenerValor(formulario, [
-      "nombre-contacto",
-      "nombre-hallazgo",
-      "nombre"
-    ]);
+const descripcion = obtenerValor(formulario, [
+  "descripcion-animal", "descripcion-hallazgo"
+]);
 
-    const whatsapp = obtenerValor(formulario, [
-      "whatsapp-perdida",
-      "whatsapp-hallazgo",
-      "whatsapp",
-      "telefono"
-    ]);
+const nombre = obtenerValor(formulario, [
+  "nombre-contacto", "nombre-hallazgo"
+]);
 
-    if (!tipoAnimal || !fecha || !lugar || !descripcion || !nombre || !whatsapp) {
-      alert("Por favor completa todos los campos obligatorios.");
-      return;
-    }
+const whatsapp = obtenerValor(formulario, [
+  "whatsapp", "whatsapp-hallazgo"
+]);
+
+const campos = {
+  "Tipo de mascota": tipoAnimal,
+  "Fecha": fecha,
+  "Lugar": lugar,
+  "Características": descripcion,
+  "Nombre del contacto": nombre,
+  "WhatsApp": whatsapp
+};
+
+const faltantes = Object.keys(campos).filter(
+  campo => !campos[campo]
+);
+
+if (faltantes.length > 0) {
+  console.error("Campos faltantes:", faltantes);
+  alert("Faltan los siguientes campos: " +
+    faltantes.join(", "));
+  return;
+}
+
+console.log("Validación del formulario correcta.");
 
     const datosReporte = {
       tipoReporte: tipoReporte,
